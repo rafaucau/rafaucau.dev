@@ -1,0 +1,54 @@
+<main>
+  <span aria-hidden="true">👀</span>
+  <h1>cooking something up</h1>
+
+  <nav aria-label="Social links">
+    <a href="https://github.com/rafaucau" target="_blank" rel="noopener">
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/rafaucau/" target="_blank" rel="noopener">
+      LinkedIn
+    </a>
+    <a href="mailto:hello@rafaucau.dev">Contact</a>
+  </nav>
+</main>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    min-height: 100%;
+    font-family: system-ui, sans-serif;
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: normal;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  a {
+    color: color-mix(in srgb, currentColor 65%, transparent);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>

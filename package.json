@@ -1,0 +1,22 @@
+{
+  "name": "rafaucau.dev",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.82.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
