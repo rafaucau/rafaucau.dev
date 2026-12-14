@@ -1,0 +1,93 @@
+---
+import GithubIcon from "../assets/icons/github-line-regular.svg";
+import LinkedInIcon from "../assets/icons/linkedin-line-regular.svg";
+import MailIcon from "../assets/icons/mail-line-regular.svg";
+import ProfileLink from "./ProfileLink.astro";
+---
+
+<main class="card">
+  <header>
+    <h1 class="name">Rafał Całka</h1>
+    <p class="bio">
+      Software developer from Poland. I like tech, tinkering with things (not just digital ones) and
+      figuring out how they work.
+    </p>
+  </header>
+  <ul class="links" aria-label="Contact and profiles">
+    <li>
+      <ProfileLink href="https://github.com/rafaucau" icon={GithubIcon} external>
+        GitHub
+      </ProfileLink>
+    </li>
+    <li>
+      <ProfileLink href="https://www.linkedin.com/in/rafaucau/" icon={LinkedInIcon} external>
+        LinkedIn
+      </ProfileLink>
+    </li>
+    <li>
+      <ProfileLink href="mailto:hello@rafaucau.dev" icon={MailIcon}>
+        hello@rafaucau.dev
+      </ProfileLink>
+    </li>
+  </ul>
+  <footer class="availability">open to new work</footer>
+</main>
+
+<style>
+  .card {
+    position: relative;
+    width: min(100%, 22.5rem);
+    padding: 1.5rem;
+    background-color: var(--clr-bg);
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid;
+      mask:
+        linear-gradient(to right, black 13px, transparent 0 calc(100% - 13px), black 0),
+        linear-gradient(to bottom, black 13px, transparent 0 calc(100% - 13px), black 0);
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+  }
+
+  .name {
+    margin: 0 0 0.5rem;
+    line-height: 1.1;
+  }
+
+  .bio {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .links {
+    list-style: none;
+    margin-block: 1rem;
+    padding: 0;
+    border-block: 1px solid var(--clr-separator);
+
+    > li + li {
+      border-block-start: 1px solid var(--clr-separator);
+    }
+  }
+
+  .availability {
+    color: var(--clr-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+
+    &::before {
+      content: "";
+      width: 0.375rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: light-dark(#16803d, #4ade80);
+    }
+  }
+</style>

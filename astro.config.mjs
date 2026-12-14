@@ -1,5 +1,15 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Space Grotesk",
+      cssVariable: "--font-space-grotesk",
+      subsets: ["latin", "latin-ext"],
+      weights: ["300 700"],
+      styles: ["normal"],
+    },
+  ],
+});

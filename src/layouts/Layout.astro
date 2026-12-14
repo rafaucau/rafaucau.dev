@@ -1,3 +1,7 @@
+---
+import { Font } from "astro:assets";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,21 +9,47 @@
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.png" />
     <title>Rafał Całka</title>
+    <Font cssVariable="--font-space-grotesk" preload={true} />
   </head>
   <body>
     <slot />
   </body>
 </html>
 
-<style>
-  html {
+<style is:global>
+  :root {
     color-scheme: light dark;
+    --clr-bg: light-dark(#e8e7df, #0e0f0d);
+    --clr-text: light-dark(#151513, #eeede6);
+    --clr-text-muted: light-dark(#5b5a54, #9a988f);
+    --clr-separator: light-dark(#cac8be, #2f302c);
+    --clr-avatar-blue: #0d375b;
+    --clr-accent: light-dark(var(--clr-avatar-blue), oklch(from var(--clr-avatar-blue) 75% 0.12 h));
   }
 
-  html,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100dvh;
     margin: 0;
-    width: 100%;
-    height: 100%;
+    padding: 1rem;
+    font-family: var(--font-space-grotesk), sans-serif;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+
+    @media (min-width: 48rem) {
+      padding: clamp(1rem, 7vmin, 5rem);
+    }
+
+    @media (min-width: 48rem) and (orientation: landscape) {
+      justify-content: flex-start;
+    }
   }
 </style>
