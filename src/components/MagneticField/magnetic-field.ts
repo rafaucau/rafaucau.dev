@@ -7,7 +7,8 @@ if (!ctx) {
 }
 
 const SPACING = 34;
-const FILING_LENGTH = 12;
+const MIN_LENGTH = SPACING * 0.34;
+const MAX_LENGTH = SPACING * 0.66;
 
 let width = 0;
 let height = 0;
@@ -28,7 +29,6 @@ const resizeCanvas = () => {
   magnet.y = height / 2;
 
   ctx.lineCap = "round";
-  ctx.lineWidth = 2;
 
   requestDraw();
 };
@@ -36,8 +36,9 @@ const resizeCanvas = () => {
 const drawFiling = (x: number, y: number, angleRad: number, strength: number) => {
   ctx.beginPath();
 
-  const dx = (Math.cos(angleRad) * FILING_LENGTH) / 2;
-  const dy = (Math.sin(angleRad) * FILING_LENGTH) / 2;
+  const length = MIN_LENGTH + (MAX_LENGTH - MIN_LENGTH) * strength;
+  const dx = (Math.cos(angleRad) * length) / 2;
+  const dy = (Math.sin(angleRad) * length) / 2;
 
   const isHot = strength > 0.55;
 
@@ -47,6 +48,7 @@ const drawFiling = (x: number, y: number, angleRad: number, strength: number) =>
     ctx.strokeStyle = colorScheme.matches ? "#CFCCC2" : "#2B2A27";
   }
   ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
+  ctx.lineWidth = 1.5 + 2.5 * strength ** 2;
 
   ctx.moveTo(x - dx, y - dy);
   ctx.lineTo(x + dx, y + dy);
