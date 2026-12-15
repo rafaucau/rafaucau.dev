@@ -7,13 +7,11 @@ if (!ctx) {
 }
 
 const SPACING = 34;
+const FILING_LENGTH = 12;
 
 let width = 0;
 let height = 0;
-const magnet = {
-  x: window.innerWidth / 2,
-  y: window.innerHeight / 2,
-};
+const magnet = { x: 0, y: 0 };
 
 const resizeCanvas = () => {
   const dpr = window.devicePixelRatio || 1;
@@ -29,18 +27,26 @@ const resizeCanvas = () => {
   magnet.x = width / 2;
   magnet.y = height / 2;
 
-  ctx.strokeStyle = colorScheme.matches ? "#40403c" : "#b6b5b0";
   ctx.lineCap = "round";
   ctx.lineWidth = 2;
 
   requestDraw();
 };
 
-const drawFiling = (x: number, y: number, angleRad: number, length: number) => {
+const drawFiling = (x: number, y: number, angleRad: number, strength: number) => {
   ctx.beginPath();
 
-  const dx = (Math.cos(angleRad) * length) / 2;
-  const dy = (Math.sin(angleRad) * length) / 2;
+  const dx = (Math.cos(angleRad) * FILING_LENGTH) / 2;
+  const dy = (Math.sin(angleRad) * FILING_LENGTH) / 2;
+
+  const isHot = strength > 0.55;
+
+  if (isHot) {
+    ctx.strokeStyle = colorScheme.matches ? "#6eb4f7" : "#0062c9";
+  } else {
+    ctx.strokeStyle = colorScheme.matches ? "#CFCCC2" : "#2B2A27";
+  }
+  ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
 
   ctx.moveTo(x - dx, y - dy);
   ctx.lineTo(x + dx, y + dy);
@@ -51,13 +57,17 @@ let framePending = false;
 
 const draw = () => {
   ctx.clearRect(0, 0, width, height);
+  const scale = Math.min(width, height);
 
   for (let x = SPACING / 2; x < width; x += SPACING) {
     for (let y = SPACING / 2; y < height; y += SPACING) {
-      const dx = magnet.x - x;
-      const dy = magnet.y - y;
+      const dx = (magnet.x - x) / scale;
+      const dy = (magnet.y - y) / scale;
 
-      drawFiling(x, y, Math.atan2(dy, dx), 12);
+      const d2 = dx * dx + dy * dy;
+      const strength = 1 / (1 + d2 * 32);
+
+      drawFiling(x, y, Math.atan2(dy, dx), strength);
     }
   }
 };
@@ -74,7 +84,7 @@ const requestDraw = () => {
 
 resizeCanvas();
 addEventListener("resize", resizeCanvas, { passive: true });
-colorScheme.addEventListener("change", resizeCanvas);
+colorScheme.addEventListener("change", requestDraw);
 
 const moveMagnet = (x: number, y: number) => {
   magnet.x = x;
