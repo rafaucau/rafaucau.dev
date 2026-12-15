@@ -1,5 +1,12 @@
 ---
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
+import favicon from "../assets/favicon.png";
+
+const icon = await getImage({
+  src: favicon,
+  width: 192,
+  format: "png",
+});
 ---
 
 <!doctype html>
@@ -7,7 +14,12 @@ import { Font } from "astro:assets";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" href="/favicon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes={`${icon.attributes.width}x${icon.attributes.height}`}
+      href={icon.src}
+    />
     <title>Rafał Całka</title>
     <Font cssVariable="--font-space-grotesk" preload={true} />
   </head>
