@@ -25,8 +25,9 @@ const resizeCanvas = () => {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  magnet.x = width / 2;
-  magnet.y = height / 2;
+  const isPortrait = height > width;
+  magnet.x = width * (isPortrait ? 0.55 : 0.68);
+  magnet.y = height * (isPortrait ? 0.25 : 0.35);
 
   ctx.lineCap = "round";
 
