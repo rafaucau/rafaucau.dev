@@ -76,12 +76,26 @@ resizeCanvas();
 addEventListener("resize", resizeCanvas, { passive: true });
 colorScheme.addEventListener("change", resizeCanvas);
 
+const moveMagnet = (x: number, y: number) => {
+  magnet.x = x;
+  magnet.y = y;
+  requestDraw();
+};
+
+const handleTouch = (event: TouchEvent) => {
+  if (event.touches.length !== 1) return;
+
+  const touch = event.touches[0];
+  moveMagnet(touch.clientX, touch.clientY);
+};
+
 addEventListener(
   "pointermove",
   (event) => {
-    magnet.x = event.clientX;
-    magnet.y = event.clientY;
-    requestDraw();
+    if (event.pointerType === "touch") return;
+    moveMagnet(event.clientX, event.clientY);
   },
   { passive: true },
 );
+addEventListener("touchstart", handleTouch, { passive: true });
+addEventListener("touchmove", handleTouch, { passive: true });
