@@ -8,20 +8,31 @@ if (!ctx) {
 
 const SPACING = 34;
 
+let width = 0;
+let height = 0;
 const magnet = {
   x: window.innerWidth / 2,
   y: window.innerHeight / 2,
 };
 
 const resizeCanvas = () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  magnet.x = canvas.width / 2;
-  magnet.y = canvas.height / 2;
+  const dpr = window.devicePixelRatio || 1;
+
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  magnet.x = width / 2;
+  magnet.y = height / 2;
 
   ctx.strokeStyle = colorScheme.matches ? "#40403c" : "#b6b5b0";
   ctx.lineCap = "round";
   ctx.lineWidth = 2;
+
   requestDraw();
 };
 
@@ -39,10 +50,10 @@ const drawFiling = (x: number, y: number, angleRad: number, length: number) => {
 let framePending = false;
 
 const draw = () => {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, width, height);
 
-  for (let x = SPACING / 2; x < canvas.width; x += SPACING) {
-    for (let y = SPACING / 2; y < canvas.height; y += SPACING) {
+  for (let x = SPACING / 2; x < width; x += SPACING) {
+    for (let y = SPACING / 2; y < height; y += SPACING) {
       const dx = magnet.x - x;
       const dy = magnet.y - y;
 
