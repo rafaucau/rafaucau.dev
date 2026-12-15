@@ -35,4 +35,4 @@ const drawFiling = (x: number, y: number, angleRad: number, length: number) => {
 
 resizeCanvas();
 addEventListener("resize", resizeCanvas, { passive: true });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resizeCanvas);
+colorScheme.addEventListener("change", resizeCanvas);
