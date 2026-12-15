@@ -1,4 +1,5 @@
-const colorScheme = matchMedia("(prefers-color-scheme: dark)");
+const darkColorScheme = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const canvas = document.querySelector<HTMLCanvasElement>("#magnetic-field")!;
 const ctx = canvas.getContext("2d");
@@ -44,9 +45,9 @@ const drawFiling = (x: number, y: number, angleRad: number, strength: number) =>
   const isHot = strength > 0.55;
 
   if (isHot) {
-    ctx.strokeStyle = colorScheme.matches ? "#6eb4f7" : "#0062c9";
+    ctx.strokeStyle = darkColorScheme.matches ? "#6eb4f7" : "#0062c9";
   } else {
-    ctx.strokeStyle = colorScheme.matches ? "#CFCCC2" : "#2B2A27";
+    ctx.strokeStyle = darkColorScheme.matches ? "#CFCCC2" : "#2B2A27";
   }
   ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
   ctx.lineWidth = 1.5 + 2.5 * strength ** 2;
@@ -87,9 +88,11 @@ const requestDraw = () => {
 
 resizeCanvas();
 addEventListener("resize", resizeCanvas, { passive: true });
-colorScheme.addEventListener("change", requestDraw);
+darkColorScheme.addEventListener("change", requestDraw);
 
 const moveMagnet = (x: number, y: number) => {
+  if (reducedMotion.matches) return;
+
   magnet.x = x;
   magnet.y = y;
   requestDraw();
