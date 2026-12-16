@@ -1,5 +1,6 @@
 const darkColorScheme = matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const wideLayout = matchMedia("(min-width: 48rem) and (orientation: landscape)");
 
 const canvas = document.querySelector<HTMLCanvasElement>("#magnetic-field")!;
 const ctx = canvas.getContext("2d");
@@ -10,10 +11,25 @@ if (!ctx) {
 const SPACING = 34;
 const MIN_LENGTH = SPACING * 0.34;
 const MAX_LENGTH = SPACING * 0.66;
+const POLE_FALLOFF = 32;
+const POLE_SOFTENING = 0.002;
+const POLE_FADE_DISTANCE = 0.2;
 
 let width = 0;
 let height = 0;
-const magnet = { x: 0, y: 0 };
+const cursorPole = { x: 0, y: 0, charge: 1 };
+const fixedPole = { x: 0, y: 0, charge: -1 };
+const singlePole = [cursorPole];
+const bothPoles = [cursorPole, fixedPole];
+
+const resetPoles = () => {
+  const isWide = wideLayout.matches;
+  cursorPole.x = width * (isWide ? 0.56 : 0.55);
+  cursorPole.y = height * (isWide ? 0.34 : 0.25);
+  fixedPole.x = width * 0.82;
+  fixedPole.y = height * 0.68;
+  requestDraw();
+};
 
 const resizeCanvas = () => {
   const dpr = window.devicePixelRatio || 1;
@@ -26,13 +42,9 @@ const resizeCanvas = () => {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const isPortrait = height > width;
-  magnet.x = width * (isPortrait ? 0.55 : 0.68);
-  magnet.y = height * (isPortrait ? 0.25 : 0.35);
-
   ctx.lineCap = "round";
 
-  requestDraw();
+  resetPoles();
 };
 
 const drawFiling = (x: number, y: number, angleRad: number, strength: number) => {
@@ -62,16 +74,31 @@ let framePending = false;
 const draw = () => {
   ctx.clearRect(0, 0, width, height);
   const scale = Math.min(width, height);
+  if (scale === 0) return;
+
+  // Fade the opposite pole on approach so the two fields never cancel across the entire canvas.
+  const separation = Math.hypot(cursorPole.x - fixedPole.x, cursorPole.y - fixedPole.y);
+  fixedPole.charge = -Math.min(1, separation / (scale * POLE_FADE_DISTANCE));
+  const poles = wideLayout.matches ? bothPoles : singlePole;
 
   for (let x = SPACING / 2; x < width; x += SPACING) {
     for (let y = SPACING / 2; y < height; y += SPACING) {
-      const dx = (magnet.x - x) / scale;
-      const dy = (magnet.y - y) / scale;
+      let fieldX = 0;
+      let fieldY = 0;
+      let strength = 0;
 
-      const d2 = dx * dx + dy * dy;
-      const strength = 1 / (1 + d2 * 32);
+      for (const pole of poles) {
+        const dx = (pole.x - x) / scale;
+        const dy = (pole.y - y) / scale;
+        const d2 = dx * dx + dy * dy;
+        const pull = pole.charge / (d2 + POLE_SOFTENING);
 
-      drawFiling(x, y, Math.atan2(dy, dx), strength);
+        fieldX += dx * pull;
+        fieldY += dy * pull;
+        strength = Math.max(strength, Math.abs(pole.charge) / (1 + d2 * POLE_FALLOFF));
+      }
+
+      drawFiling(x, y, Math.atan2(fieldY, fieldX), strength);
     }
   }
 };
@@ -88,13 +115,14 @@ const requestDraw = () => {
 
 resizeCanvas();
 addEventListener("resize", resizeCanvas, { passive: true });
+wideLayout.addEventListener("change", resetPoles);
 darkColorScheme.addEventListener("change", requestDraw);
 
-const moveMagnet = (x: number, y: number) => {
+const moveCursorPole = (x: number, y: number) => {
   if (reducedMotion.matches) return;
 
-  magnet.x = x;
-  magnet.y = y;
+  cursorPole.x = x;
+  cursorPole.y = y;
   requestDraw();
 };
 
@@ -102,14 +130,14 @@ const handleTouch = (event: TouchEvent) => {
   if (event.touches.length !== 1) return;
 
   const touch = event.touches[0];
-  moveMagnet(touch.clientX, touch.clientY);
+  moveCursorPole(touch.clientX, touch.clientY);
 };
 
 addEventListener(
   "pointermove",
   (event) => {
     if (event.pointerType === "touch") return;
-    moveMagnet(event.clientX, event.clientY);
+    moveCursorPole(event.clientX, event.clientY);
   },
   { passive: true },
 );
