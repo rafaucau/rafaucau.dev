@@ -1,6 +1,7 @@
 ---
 import { Font, getImage } from "astro:assets";
 import favicon from "../assets/favicon.png";
+import SeoHead from "../components/SeoHead.astro";
 
 const icon = await getImage({
   src: favicon,
@@ -13,15 +14,15 @@ const icon = await getImage({
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link
       rel="icon"
       type="image/png"
       sizes={`${icon.attributes.width}x${icon.attributes.height}`}
       href={icon.src}
     />
-    <title>Rafał Całka</title>
     <Font cssVariable="--font-space-grotesk" preload={true} />
+    <SeoHead />
   </head>
   <body>
     <slot />

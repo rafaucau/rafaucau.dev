@@ -15,7 +15,7 @@ const { href, icon: Icon, external = false } = Astro.props;
   class="link"
   href={href}
   target={external ? "_blank" : undefined}
-  rel={external ? "noopener" : undefined}
+  rel={external ? "noopener me" : undefined}
 >
   <Icon width="1.25em" height="1.25em" aria-hidden="true" />
   <slot />

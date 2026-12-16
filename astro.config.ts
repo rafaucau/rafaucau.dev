@@ -1,7 +1,7 @@
-// @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://rafaucau.dev/",
   fonts: [
     {
       provider: fontProviders.fontsource(),
