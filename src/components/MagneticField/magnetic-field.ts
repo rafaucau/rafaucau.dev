@@ -57,9 +57,9 @@ const drawFiling = (x: number, y: number, angleRad: number, strength: number) =>
   const isHot = strength > 0.55;
 
   if (isHot) {
-    ctx.strokeStyle = darkColorScheme.matches ? "#6eb4f7" : "#0062c9";
+    ctx.strokeStyle = darkColorScheme.matches ? "#6eb4f7" : "#154cec";
   } else {
-    ctx.strokeStyle = darkColorScheme.matches ? "#CFCCC2" : "#2B2A27";
+    ctx.strokeStyle = darkColorScheme.matches ? "#CFCCC2" : "#627a9f";
   }
   ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
   ctx.lineWidth = 1.5 + 2.5 * strength ** 2;
