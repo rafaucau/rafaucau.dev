@@ -56,12 +56,13 @@ const drawFiling = (x: number, y: number, angleRad: number, strength: number) =>
 
   const isHot = strength > 0.55;
 
-  if (isHot) {
-    ctx.strokeStyle = darkColorScheme.matches ? "#6eb4f7" : "#154cec";
+  if (darkColorScheme.matches) {
+    ctx.strokeStyle = isHot ? "#6eb4f7" : "#CFCCC2";
+    ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
   } else {
-    ctx.strokeStyle = darkColorScheme.matches ? "#CFCCC2" : "#627a9f";
+    ctx.strokeStyle = "#2f6be0";
+    ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.55 : 0.3;
   }
-  ctx.globalAlpha = isHot ? 1 : strength > 0.22 ? 0.62 : 0.26;
   ctx.lineWidth = 1.5 + 2.5 * strength ** 2;
 
   ctx.moveTo(x - dx, y - dy);
